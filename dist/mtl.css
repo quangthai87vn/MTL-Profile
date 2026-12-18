@@ -1,0 +1,30 @@
+/* Generated from data/mtl.json by scripts/build.py */
+:root {
+  --mtl-technology-red: #FF1616;
+  --mtl-technology-shadow: #FFA1A1;
+  --mtl-retail-red: #FF0000;
+  --mtl-black: #000000;
+  --mtl-white: #FFFFFF;
+  --mtl-primary: #CE1C2E;
+  --mtl-money: #BD1521;
+  --mtl-ink: #182536;
+  --mtl-muted: #526177;
+  --mtl-canvas: #F5F6F8;
+  --mtl-surface: #FFFFFF;
+  --mtl-line: #DFE5EB;
+  --mtl-link: #175BCB;
+  --mtl-success: #08745C;
+  --mtl-warning: #924900;
+  --mtl-font: Roboto, Arial, sans-serif;
+  --mtl-radius: 8px;
+  --mtl-size-caption: 13px;
+  --mtl-size-body: 16px;
+  --mtl-size-title: 24px;
+  --mtl-size-display: 36px;
+  --mtl-space-1: 4px;
+  --mtl-space-2: 8px;
+  --mtl-space-3: 12px;
+  --mtl-space-4: 16px;
+  --mtl-space-5: 24px;
+  --mtl-space-6: 32px;
+}

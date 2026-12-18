@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhận diện thương hiệu</title>
+  <link rel="stylesheet" href="../dist/mtl.css">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--mtl-canvas); color: var(--mtl-ink); font: var(--mtl-size-body)/1.5 var(--mtl-font) }
+    main, #error { width: min(1100px, 92%); margin: 0 auto; padding: clamp(24px, 4vw, 60px) 0 }
+    h1, h2, p { margin: 0 }
+    h1, h2 { letter-spacing: -.035em; line-height: 1.2 }
+    h1 { font-size: clamp(26px, 3.3vw, var(--mtl-size-display)) }
+    h2 { font-size: var(--mtl-size-title) }
+    button, a {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit;
+      color: inherit; text-decoration: none; cursor: pointer; border: 0; background: none; padding: 0;
+      border-radius: var(--mtl-radius)
+    }
+    button:focus-visible, a:focus-visible { outline: 3px solid var(--mtl-link); outline-offset: 4px }
+    svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; flex-shrink: 0 }
+    .row { display: flex; gap: 16px; justify-content: space-between; align-items: center; flex-wrap: wrap }
+    .eyebrow { font-size: 12px; letter-spacing: .12em; font-weight: 700; text-transform: uppercase }
+    #state { color: var(--mtl-muted); margin-bottom: 6px }
+    #state::before, #use::before {
+      content: ''; display: inline-block; width: 24px; height: 3px; margin: 0 10px 4px 0; background: var(--mtl-primary)
+    }
+    #switch {
+      padding: 4px; background: var(--mtl-surface); border: 1px solid var(--mtl-line);
+      display: flex; border-radius: calc(var(--mtl-radius) + 4px)
+    }
+    #switch button { font-size: 14px; padding: 10px 18px; font-weight: 600; color: var(--mtl-muted); flex: 1 0 auto }
+    #switch button:hover { color: var(--mtl-ink) }
+    #switch button[aria-pressed="true"] { background: var(--mtl-ink); color: var(--mtl-surface) }
+    .identity {
+      display: grid; grid-template-columns: 42% 1fr; background: var(--mtl-ink); color: var(--mtl-surface);
+      margin-top: 26px; border-radius: calc(2 * var(--mtl-radius)); overflow: hidden
+    }
+    .logo {
+      background: var(--mtl-white); color: var(--mtl-muted); padding: 20px; display: flex; flex-direction: column;
+      border: 1px solid var(--mtl-line); border-right: none; border-radius: calc(2 * var(--mtl-radius)) 0 0 calc(2 * var(--mtl-radius));
+      font-size: 13px
+    }
+    .stage { flex: 1; display: grid; place-items: center; position: relative; margin-bottom: 12px }
+    .stage::before, .stage::after {
+      content: ''; position: absolute; width: 15px; height: 15px; border: solid var(--mtl-line); border-width: 2px 0 0 2px;
+      left: 0; top: 0
+    }
+    .stage::after { inset: auto 0 0 auto; transform: rotate(180deg) }
+    img { display: block; width: 100%; height: clamp(182px, 21vw, 250px); object-fit: contain }
+    #download { font-weight: 700; color: var(--mtl-primary); padding: 6px 0 }
+    #download:hover { text-decoration: underline }
+    .details {
+      padding: clamp(26px, 4vw, 52px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center
+    }
+    #use, #description { opacity: .82 }
+    #use::before { background: var(--mtl-technology-shadow) }
+    #brandName { margin: 10px 0 8px; font-size: clamp(30px, 4vw, 48px) }
+    #description { max-width: 44ch; text-wrap: pretty }
+    #brandColors { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px }
+    #brandColors button { border: 1px solid rgb(255 255 255 / 28%); padding: 9px 12px; font: 14px/1.6 monospace }
+    #brandColors i { width: 18px; height: 18px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 45%) }
+    #brandColors button:hover, #brandColors button:focus-visible { border-color: currentColor; outline-color: currentColor }
+    .palette { margin: 34px 0 28px }
+    .palette .row { gap: 6px; margin-bottom: 16px }
+    .hint { color: var(--mtl-muted); font-size: 14px; display: flex; align-items: center; gap: 7px }
+    #uiColors { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px }
+    #uiColors button {
+      display: block; overflow: hidden; text-align: left; border: 1px solid var(--mtl-line);
+      background: var(--mtl-surface); font-size: 15px; font-weight: 600
+    }
+    #uiColors button:hover { border-color: var(--mtl-muted) }
+    #uiColors i { display: block; height: clamp(52px, 5vw, 72px); border-bottom: 1px solid rgb(0 0 0 / 5%) }
+    #uiColors span { padding: 12px 14px; display: block }
+    #uiColors code { display: block; color: var(--mtl-muted); font: 13px/1.5 monospace; margin-top: 2px }
+    .sample { padding: 22px 24px; background: var(--mtl-surface); border: 1px solid var(--mtl-line); border-radius: var(--mtl-radius) }
+    .sample h2 { font-size: 19px; letter-spacing: -.02em; margin-bottom: 4px }
+    #retailInfo { margin-top: 20px; border-bottom: 1px solid var(--mtl-line); padding: 0 0 20px; gap: 16px }
+    #retailInfo:not([hidden]) { display: flex; flex-wrap: wrap; justify-content: space-between }
+    #retailInfo strong { display: block; font-size: 17px }
+    #retailInfo p { color: var(--mtl-muted); font-size: 14px }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap }
+    .actions a { padding: 11px 18px; font-size: 14px; font-weight: 700; border: 1px solid var(--mtl-line) }
+    .actions a:last-child { color: var(--mtl-surface); background: var(--mtl-primary); border-color: var(--mtl-primary) }
+    .actions a:hover { text-decoration: underline }
+    #notice {
+      background: var(--mtl-ink); color: var(--mtl-surface); border-radius: var(--mtl-radius); font-size: 14px;
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); width: max-content;
+      max-width: 92vw; text-align: center; padding: 12px 20px
+    }
+    #notice:empty { display: none }
+    @media (max-width: 870px) {
+      #uiColors { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+      .identity { grid-template-columns: 39% 1fr }
+      #brandColors { gap: 8px; margin-top: 20px }
+      #brandColors button { font-size: 13px; padding: 9px 8px }
+      #switch button { padding: 10px 12px }
+    }
+    @media (max-width: 700px) {
+      #switch { width: 100% }
+      #switch button { padding: 10px 4px; font-size: 13px }
+      .identity { grid-template-columns: 1fr; margin-top: 16px }
+      .logo { border: 1px solid var(--mtl-line); border-bottom: 0; border-radius: calc(2 * var(--mtl-radius)) calc(2 * var(--mtl-radius)) 0 0; padding: 16px }
+      .stage { margin-bottom: 0 }
+      img { height: 164px }
+      .details, .sample { padding: 22px 18px }
+      #description { font-size: 15px }
+      #brandColors { gap: 6px }
+      #brandColors button { gap: 5px; padding: 10px 6px; font-size: 12px }
+      #brandColors i { width: 14px; height: 14px }
+      .palette { margin: 24px 0 }
+      #uiColors { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+      #uiColors span { padding: 10px 12px }
+      .actions { width: 100% }
+      .actions a { flex: 1 0 auto; padding: 10px 8px }
+    }
+  </style>
+</head>
+<body>
+  <noscript>Bật JavaScript để xem dữ liệu nhận diện.</noscript>
+  <p id="error" hidden>Không đọc được hồ sơ. Giải nén toàn bộ repo và mở lại <code>preview/index.html</code>. Nếu cần xem JSON vừa chỉnh, chạy <code>python -m http.server 8000 --bind 127.0.0.1</code> ở thư mục gốc của repo rồi mở <code>http://127.0.0.1:8000/preview/</code>.</p>
+  <main hidden>
+    <header class="row">
+      <div>
+        <p class="eyebrow" id="state"></p>
+        <h1>Nhận diện thương hiệu</h1>
+      </div>
+      <div role="group" id="switch" aria-label="Chọn thương hiệu"></div>
+    </header>
+    <section aria-labelledby="brandName" class="identity">
+      <div class="logo">
+        <div class="stage"><img id="logo" alt=""></div>
+        <div class="row">
+          <span id="dimensions"></span>
+          <a id="download" download>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>
+            Tải logo
+          </a>
+        </div>
+      </div>
+      <div class="details">
+        <p class="eyebrow" id="use"></p>
+        <h2 id="brandName"></h2>
+        <p id="description"></p>
+        <div role="group" aria-label="Sao chép màu logo" id="brandColors"></div>
+      </div>
+    </section>
+    <section id="retailInfo" aria-label="Thông tin cửa hàng" hidden></section>
+    <section class="palette" aria-labelledby="colorsTitle">
+      <div class="row">
+        <h2 id="colorsTitle">Màu giao diện dùng chung</h2>
+        <p class="hint">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16H3V3h13v2"/></svg>
+          Chọn một màu để sao chép mã HEX
+        </p>
+      </div>
+      <div id="uiColors"></div>
+    </section>
+    <section class="row sample" aria-labelledby="sampleTitle">
+      <div>
+        <h2 id="sampleTitle">Dữ liệu cho ứng dụng</h2>
+        <p class="hint">JSON chứa thông tin hai thương hiệu. CSS chứa các biến giao diện dùng chung.</p>
+      </div>
+      <div class="actions">
+        <a href="../data/mtl.json" download>Tải dữ liệu JSON</a>
+        <a href="../dist/mtl.css" download>Tải biến CSS</a>
+      </div>
+    </section>
+  </main>
+  <div id="notice" role="status"></div>
+  <script>
+    const $ = id => document.getElementById(id)
+    const roles = {
+      technologyRed: 'Chữ MTL', technologyShadow: 'Bóng chữ', retailRed: 'Đỏ bán lẻ', black: 'Đen', white: 'Trắng logo',
+      primary: 'Nút chính', money: 'Số tiền', link: 'Liên kết', success: 'Thành công', warning: 'Cảnh báo',
+      ink: 'Chữ chính', muted: 'Chữ phụ', line: 'Đường viền', canvas: 'Nền trang', surface: 'Nền thẻ'
+    }
+    let timer
+    async function copy(value) {
+      try {
+        await navigator.clipboard.writeText(value)
+        $('notice').textContent = 'Đã sao chép ' + value
+      } catch {
+        window.prompt('Sao chép mã màu bằng tay', value)
+        return
+      }
+      clearTimeout(timer)
+      timer = setTimeout(() => { $('notice').textContent = '' }, 2000)
+    }
+    function swatch(key, value, compact = false) {
+      const button = document.createElement('button')
+      const chip = document.createElement('i')
+      chip.style.backgroundColor = value
+      button.title = roles[key] + ' · ' + value
+      button.setAttribute('aria-label', 'Sao chép màu ' + button.title)
+      button.onclick = () => copy(value)
+      button.append(chip)
+      if (compact) {
+        button.append(value)
+      } else {
+        const label = document.createElement('span')
+        const code = document.createElement('code')
+        code.textContent = value
+        label.append(roles[key], code)
+        button.append(label)
+      }
+      return button
+    }
+    function render(data) {
+      const { brands, retail, theme, status, version } = data
+      const colors = theme.colors
+      const label = { draft: 'Dự thảo', approved: 'Đã duyệt' }[status] || status
+      $('state').textContent = label + ' · v' + version
+      const keys = ['mtl-technology', 'my-tho-laptop']
+      const details = [[new URL(retail.website).hostname, retail.address]]
+      for (const {label, phone} of Object.values(retail.contacts)) {
+        const local = phone.replace(/^\+84(\d{3})(\d{3})(\d{3})$/, '0$1 $2 $3')
+        details.push([local, label])
+      }
+      for (const [title, description] of details) {
+        const field = document.createElement('div')
+        const heading = document.createElement('strong')
+        const caption = document.createElement('p')
+        heading.textContent = title
+        caption.textContent = description
+        field.append(heading, caption)
+        $('retailInfo').append(field)
+      }
+      function show(key) {
+        const brand = brands[key]
+        const isRetail = key === retail.brandId
+        for (const btn of $('switch').children) btn.setAttribute('aria-pressed', btn.dataset.key === key)
+        $('brandName').textContent = brand.name
+        $('use').textContent = isRetail ? 'Cửa hàng' : 'Doanh nghiệp'
+        $('description').textContent = brand.slogan || brand.usage
+        const src = '../' + brand.logo.path
+        if (new URL(src, location.href).origin !== location.origin) throw Error('Logo ngoài repo')
+        $('dimensions').textContent = ''
+        $('logo').onload = () => {
+          $('dimensions').textContent = 'PNG · ' + $('logo').naturalWidth + ' × ' + $('logo').naturalHeight + ' px'
+        }
+        $('logo').onerror = () => { $('dimensions').textContent = 'Thiếu tệp logo' }
+        $('logo').src = src
+        $('logo').alt = 'Logo ' + brand.name
+        $('download').href = src
+        const palette = isRetail ? ['retailRed', 'black', 'white'] : ['technologyRed', 'technologyShadow', 'black']
+        $('brandColors').replaceChildren(...palette.map(k => swatch(k, colors[k], true)))
+        $('retailInfo').hidden = !isRetail
+      }
+      for (const key of keys) {
+        const button = document.createElement('button')
+        button.dataset.key = key
+        button.textContent = brands[key].name
+        button.onclick = () => show(key)
+        $('switch').append(button)
+      }
+      for (const key of ['primary', 'money', 'link', 'success', 'warning', 'ink', 'muted', 'line', 'canvas', 'surface']) {
+        $('uiColors').append(swatch(key, colors[key]))
+      }
+      show(keys[0])
+      document.querySelector('main').hidden = false
+    }
+    async function loadProfile() {
+      if (location.protocol !== 'file:') {
+        const response = await fetch('../data/mtl.json')
+        if (!response.ok) throw Error('Thiếu tệp JSON')
+        return response.json()
+      }
+      // Trình duyệt thường chặn fetch đối với tệp mở trực tiếp trên máy.
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = '../dist/mtl.js'
+        script.onload = resolve
+        script.onerror = reject
+        document.head.append(script)
+      })
+      return globalThis.MTL_PROFILE
+    }
+    loadProfile().then(render).catch(() => { $('error').hidden = false })
+  </script>
+</body>
+</html>

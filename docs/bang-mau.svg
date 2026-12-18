@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img">
+<title>Màu logo và màu giao diện MTL</title>
+<rect width="1000" height="320" rx="16" fill="#FFFFFF"/>
+<g font-family="Arial, sans-serif" fill="#182536">
+<g transform="translate(24,20)">
+<rect width="232" height="72" rx="8" fill="#FF1616"/>
+<text y="100" font-size="21" font-weight="700">Logo công nghệ</text>
+<text y="126" font-size="19" font-family="monospace">#FF1616</text>
+</g>
+<g transform="translate(264,20)">
+<rect width="232" height="72" rx="8" fill="#FFA1A1"/>
+<text y="100" font-size="21" font-weight="700">Bóng logo</text>
+<text y="126" font-size="19" font-family="monospace">#FFA1A1</text>
+</g>
+<g transform="translate(504,20)">
+<rect width="232" height="72" rx="8" fill="#FF0000"/>
+<text y="100" font-size="21" font-weight="700">Logo bán lẻ</text>
+<text y="126" font-size="19" font-family="monospace">#FF0000</text>
+</g>
+<g transform="translate(744,20)">
+<rect width="232" height="72" rx="8" fill="#000000"/>
+<text y="100" font-size="21" font-weight="700">Chữ logo</text>
+<text y="126" font-size="19" font-family="monospace">#000000</text>
+</g>
+<g transform="translate(24,170)">
+<rect width="232" height="72" rx="8" fill="#CE1C2E"/>
+<text y="100" font-size="21" font-weight="700">Nút chính</text>
+<text y="126" font-size="19" font-family="monospace">#CE1C2E</text>
+</g>
+<g transform="translate(264,170)">
+<rect width="232" height="72" rx="8" fill="#BD1521"/>
+<text y="100" font-size="21" font-weight="700">Số tiền</text>
+<text y="126" font-size="19" font-family="monospace">#BD1521</text>
+</g>
+<g transform="translate(504,170)">
+<rect width="232" height="72" rx="8" fill="#182536"/>
+<text y="100" font-size="21" font-weight="700">Chữ chính</text>
+<text y="126" font-size="19" font-family="monospace">#182536</text>
+</g>
+<g transform="translate(744,170)">
+<rect width="232" height="72" rx="8" fill="#175BCB"/>
+<text y="100" font-size="21" font-weight="700">Liên kết</text>
+<text y="126" font-size="19" font-family="monospace">#175BCB</text>
+</g>
+</g></svg>

@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hồ sơ công khai MTL • phiên bản cấu trúc 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schemaVersion", "version", "status", "updatedAt", "locale", "currency", "timeZone", "brands", "retail", "theme", "content", "references"],
+  "properties": {
+    "$schema": { "const": "../schema/mtl.schema.json" },
+    "schemaVersion": { "const": 1 },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "status": { "enum": ["draft", "approved"] },
+    "updatedAt": { "$ref": "#/$defs/date" },
+    "locale": { "const": "vi-VN" },
+    "currency": { "const": "VND" },
+    "timeZone": { "const": "Asia/Ho_Chi_Minh" },
+    "brands": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mtl-technology", "my-tho-laptop"],
+      "properties": {
+        "mtl-technology": { "$ref": "#/$defs/brand" },
+        "my-tho-laptop": { "$ref": "#/$defs/brand" }
+      }
+    },
+    "retail": {
+      "type": "object", "additionalProperties": false,
+      "required": ["brandId", "website", "address", "openingHours", "contacts", "channels", "policies", "offerings", "checkedAt"],
+      "properties": {
+        "brandId": { "const": "my-tho-laptop" },
+        "website": { "$ref": "#/$defs/url" },
+        "address": { "$ref": "#/$defs/text" },
+        "openingHours": { "$ref": "#/$defs/optionalText" },
+        "contacts": {
+          "type": "object", "additionalProperties": false,
+          "required": ["sales", "support"],
+          "properties": {
+            "sales": { "$ref": "#/$defs/contact" },
+            "support": { "$ref": "#/$defs/contact" }
+          }
+        },
+        "channels": {
+          "type": "object",
+          "required": ["contact", "zaloOa", "messenger", "youtube", "tiktok", "map"],
+          "propertyNames": { "enum": ["contact", "zaloOa", "messenger", "youtube", "tiktok", "map"] },
+          "additionalProperties": { "$ref": "#/$defs/url" }
+        },
+        "policies": {
+          "type": "object",
+          "required": ["warranty", "shipping", "payment"],
+          "propertyNames": { "enum": ["warranty", "shipping", "payment"] },
+          "additionalProperties": { "$ref": "#/$defs/url" }
+        },
+        "offerings": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["id", "name", "contact"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+              "name": { "$ref": "#/$defs/text" },
+              "contact": { "enum": ["sales", "support"] }
+            }
+          }
+        },
+        "checkedAt": { "$ref": "#/$defs/date" }
+      }
+    },
+    "theme": {
+      "type": "object", "additionalProperties": false,
+      "required": ["colors", "font", "fontSizePx", "radiusPx", "spacingPx"],
+      "properties": {
+        "colors": {
+          "type": "object",
+          "required": ["technologyRed", "technologyShadow", "retailRed", "black", "white", "primary", "money", "ink", "muted", "canvas", "surface", "line", "link", "success", "warning"],
+          "propertyNames": { "enum": ["technologyRed", "technologyShadow", "retailRed", "black", "white", "primary", "money", "ink", "muted", "canvas", "surface", "line", "link", "success", "warning"] },
+          "additionalProperties": { "type": "string", "pattern": "^#[0-9A-F]{6}$" }
+        },
+        "font": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9 ,_-]{0,119}$" },
+        "fontSizePx": {
+          "type": "object",
+          "required": ["caption", "body", "title", "display"],
+          "propertyNames": { "enum": ["caption", "body", "title", "display"] },
+          "additionalProperties": { "type": "integer", "minimum": 12, "maximum": 96 }
+        },
+        "radiusPx": { "type": "integer", "minimum": 0, "maximum": 48 },
+        "spacingPx": {
+          "type": "array", "minItems": 6, "uniqueItems": true,
+          "items": { "type": "integer", "minimum": 1, "maximum": 128 }
+        }
+      }
+    },
+    "content": {
+      "type": "object", "additionalProperties": false,
+      "required": ["voice", "retailIntro", "callsToAction"],
+      "properties": {
+        "voice": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+        "retailIntro": { "$ref": "#/$defs/text" },
+        "callsToAction": {
+          "type": "object", "additionalProperties": false,
+          "required": ["sales", "support"],
+          "properties": {
+            "sales": { "$ref": "#/$defs/text" },
+            "support": { "$ref": "#/$defs/text" }
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "object",
+      "required": ["retailHistory", "appearance", "interface", "typography", "invoice"],
+      "propertyNames": { "enum": ["retailHistory", "appearance", "interface", "typography", "invoice"] },
+      "additionalProperties": { "$ref": "#/$defs/url" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S" },
+    "optionalText": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/text" }] },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "url": { "type": "string", "format": "uri", "pattern": "^https://[a-zA-Z0-9.-]+(/[^\\s]*)?$" },
+    "brand": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "shortName", "slogan", "usage", "logo"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "shortName": { "$ref": "#/$defs/text" },
+        "slogan": { "$ref": "#/$defs/optionalText" },
+        "usage": { "$ref": "#/$defs/text" },
+        "logo": {
+          "type": "object", "additionalProperties": false,
+          "required": ["path", "width", "height", "sha256", "source"],
+          "properties": {
+            "path": { "type": "string", "pattern": "^assets/[a-z0-9-]+\\.png$" },
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 },
+            "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+            "source": { "$ref": "#/$defs/url" }
+          }
+        }
+      }
+    },
+    "contact": {
+      "type": "object", "additionalProperties": false,
+      "required": ["label", "phone"],
+      "properties": {
+        "label": { "$ref": "#/$defs/text" },
+        "phone": { "type": "string", "pattern": "^\\+84[1-9][0-9]{8,9}$" }
+      }
+    }
+  }
+}
